@@ -92,3 +92,5 @@
 El método 1 y 2 dan resultados similares. En las consultas espaciales, el método 3 es casi instantáneo si no se contabiliza el tiempo que tardan en construirse los índices. Si se pueden reaprovechar para varias consultas merece la pena. En el caso de una única consulta es más rápido el recorrido secuencial.
 
 Falta comprobar la variación según el número de datos.
+
+[Más pruebas](https://github.com/OSM-es/CatAtom2Osm/blob/master/test/benchmark.py)
