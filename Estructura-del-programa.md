@@ -75,8 +75,8 @@ Métodos:
 
 * `list_zones` opción --list-zones.
 * `add_comments` opción -c --comment.
-* `get_zoning` lee los archivos de zonificación (urbana y rústica). Llama a `cat.get_boundary` para obtener el área a usar en consultas overpass y otros datos adicionales. TODO revisar: Intentar coger los nombres correctos de los municipios sin usar overpass. 
-* `process_zoning` limpieza y simplificación de la capa. Necesario para generar el zoning.geojson. TODO OJO: detectado error: llama a `set_tasks` que es necesario pero en la opción -o no está entrando
+* `get_zoning` lee los archivos de zonificación (urbana y rústica). Llama a `cat.get_boundary` para obtener el área a usar en consultas overpass y otros datos adicionales. 
+* `process_zoning` limpieza y simplificación de la capa. Necesario para generar el zoning.geojson.
 * `get_building` lee los edificios, partes y piscinas, hace llamadas a 'ConsLayer.get_labels' para generar el índice cons_labels.csv que reparte los edificios por zona. Aquí es necesario tener las zonas de todo el municipio para que no se queden edificios sin asignar o que salgan en distintas zonas. 
 * TODO: continuar 
 
