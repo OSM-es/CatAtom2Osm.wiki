@@ -78,6 +78,7 @@ Métodos:
 * `get_zoning` lee los archivos de zonificación (urbana y rústica). Llama a `cat.get_boundary` para obtener el área a usar en consultas overpass y otros datos adicionales. 
 * `process_zoning` limpieza y simplificación de la capa. Necesario para generar el zoning.geojson.
 * `get_building` lee los edificios, partes y piscinas, hace llamadas a 'ConsLayer.get_labels' para generar el índice cons_labels.csv que reparte los edificios por zona. Aquí es necesario tener las zonas de todo el municipio para que no se queden edificios sin asignar o que salgan en distintas zonas. 
+* `merge_address` traslada las etiquetas desde los nodos de la capa de direcciones a la de edificios. Primero traslada todas las entradas asociadas al contorno del edificio/s por la referencia. Si no hay entradas y la dirección es única la pone en el propio edificio. `move_address` tiene que haber eliminado los edificios múltiples para este caso.
 * TODO: continuar 
 
 ## layer.py
