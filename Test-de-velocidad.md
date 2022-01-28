@@ -200,5 +200,71 @@ Resultados:
     selectByRect + selectedFeatureIds + bucle getFeatures: 34.6
     bucle + contains: 17.1
 
+# Pruebas de formatos
+
+        it = 1
+        (__, gml_path, zip_path, __) = self.cat.get_layer_paths('building')
+        n = f'/vsizip/{zip_path}/{os.path.basename(gml_path)}'
+        building_gml = layer.BaseLayer(n, 'building')
+        m = building_gml.featureCount()
+        print(f'contiene {m} features')
+        n = self.cat.get_path('building.shp')
+        t = timeit(lambda: building_gml.export(n), number=1)
+        print(f'exporta a shp: {t:0.3}')
+        t = timeit(lambda: layer.BaseLayer(n, 'building'), number=1)
+        print(f'lee shp: {t:0.3}')
+        building_shp = layer.BaseLayer(n, 'building')
+        n = self.cat.get_path('building.gpkg')
+        t = timeit(lambda: building_gml.export(n, 'GPKG'), number=1)
+        print(f'exporta a geopackage: {t:0.3}')
+        t = timeit(lambda: layer.BaseLayer(n, 'building'), number=1)
+        print(f'lee gopackage: {t:0.3}')
+        building_gpk = layer.BaseLayer(n, 'building')
+        building_mem = layer.BaseLayer('MultiPolygon', 'building', 'memory')
+        t = timeit(lambda: building_mem.append(building_gml), number=1)
+        print(f'append a memoria: {t:0.3}')
+        def fn(l):
+            for f in l.getFeatures():
+                pass
+        t = timeit(lambda: fn(building_gml), number=it)
+        print(f'bucle gml: {t:0.3}')
+        t = timeit(lambda: fn(building_shp), number=it)
+        print(f'bucle shp: {t:0.3}')
+        t = timeit(lambda: fn(building_gpk), number=it)
+        print(f'bucle geopackage: {t:0.3}')
+        t = timeit(lambda: fn(building_mem), number=it)
+        print(f'bucle in memory: {t:0.3}')
+
+Resultados
+
+    catastro@0cb5d9868f94:~$ catatom2osm 28900
+    contiene 124183 features
+    Warning 1: Field gml_id of width 255 truncated to 254.
+    Warning 6: Normalized/laundered field name: 'beginLifespanVersion' to 'beginLifes'
+    ...
+    exporta a shp: 21.8
+    lee shp: 0.0119
+    Warning 1: A geometry of type MULTIPOLYGON is inserted into layer building of geometry type POLYGON, which is not normally allowed by the GeoPackage specification, but the driver will however do it. To create a conformant GeoPackage, if using ogr2ogr, the -nlt option can be used to override the layer geometry type. This warning will no longer be emitted for this combination of layer and feature geometry type.
+    exporta a geopackage: 13.3
+    lee gopackage: 0.4
+    append a memoria: 29.3                                                                                                                           
+    bucle gml: 9.21
+    bucle shp: 1.48
+    bucle geopackage: 1.28
+    bucle in memory: 0.0878
+
+Con el zip desinflado a gml
+
+    catastro@b7ceddc611b3:~/test$ catatom2osm 28900
+    contiene 124183 features
+    lee shp: 0.0116
+    exporta a geopackage: 12.7
+    lee gopackage: 0.391
+    append a memoria: 28.4
+    bucle gml: 8.66
+    bucle shp: 1.45
+    bucle geopackage: 1.27
+    bucle in memory: 0.0956
+
 
 [Más pruebas](https://github.com/OSM-es/CatAtom2Osm/blob/master/test/benchmark.py)
